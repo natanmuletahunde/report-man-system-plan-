@@ -1,10 +1,10 @@
-# Report Management System — Documentation Architecture & Timeline
+# Report Management System — Documentation & Requirements
 
-**Purpose:** Documentation-first delivery plan for the Report Management System (RMS).  
+**Purpose:** Documentation architecture and requirements for the Report Management System (RMS).  
 **Source narrative:** [plan.md](plan.md)  
-**Scope:** Specs and documentation only (no application implementation in this phase)  
-**Duration:** 3–4 weeks  
-**Outcome:** Signed-off documentation pack ready for a later implementation phase
+**Schedule / timeline:** see [plan3.md](plan3.md) only — **not defined in this file**  
+**Scope:** Specs and documentation content only (no application implementation in this phase)  
+**Outcome:** Clear doc pack structure, outlines, and requirement traceability ready for scheduled delivery
 
 ---
 
@@ -122,7 +122,7 @@ docs/
 | **Architect** | DOC-03, DOC-04, DOC-16, DOC-09, DOC-13; technical consistency |
 | **Dev lead** | DOC-08, DOC-10–12; feasibility review |
 | **QA** | DOC-14–15; scenario completeness and testability |
-| **Stakeholder (admin / sector lead)** | Review Week 2 workflows and Week 4 freeze |
+| **Stakeholder (admin / sector lead)** | Review workflows and final doc pack (dates in plan3.md) |
 
 ---
 
@@ -182,7 +182,7 @@ sequenceDiagram
 - Same workflow for all sectors (Agriculture, Health, Education, Water, Finance, Women's Affairs, Trade, etc.)
 - Steps: prepare → submit → Head review → approve/reject → escalate to next level’s sector chain
 - Levels: Kebele → Woreda → Zone
-- Rejection / resubmission rules (to be finalized in Week 2 review)
+- Rejection / resubmission rules (to be finalized in stakeholder review)
 
 ### 3.5 DOC-06 — Aggregated report workflow
 
@@ -333,7 +333,7 @@ Document permissions for at least:
 | Submit aggregate upward | — | — | Yes | Yes | — (final) |
 | View final Zone report | Policy TBD | Policy TBD | Policy TBD | Policy TBD | Yes |
 
-*(Cells refined in Week 2; “Policy TBD” closed by stakeholder review.)*
+*(Cells refined during stakeholder review; “Policy TBD” must be closed before freeze — see plan3.md.)*
 
 ### 3.8 DOC-09 — Data model (entities)
 
@@ -389,7 +389,7 @@ Include auth scope notes (unit + role).
 - Notifications on submit / approve / reject / aggregate ready  
 - Access control by administrative unit  
 - Export (PDF/Excel) if required by stakeholders  
-- Retention / period lock (as agreed in Week 3)
+- Retention / period lock (as agreed during NFR review)
 
 ### 3.13 DOC-14 / DOC-15 — Acceptance & E2E
 
@@ -404,129 +404,59 @@ Must include scenarios for:
 
 ---
 
-## 4. Timeline (3–4 weeks) — documentation only
-
-### Overview
-
-| Week | Focus | Primary deliverables | Exit criteria |
-|------|--------|----------------------|---------------|
-| **Week 1** | Foundations | DOC-00, DOC-01, DOC-02, DOC-03, DOC-04, DOC-16 | Architecture + glossary + algorithms reviewed by Architect + BA |
-| **Week 2** | Workflows & roles | DOC-05, DOC-06, DOC-07, DOC-08 | Stakeholder sign-off on workflows & RBAC draft |
-| **Week 3** | Data & product specs | DOC-09, DOC-10, DOC-11, DOC-12, DOC-13 | Dev lead feasibility OK; no open blockers on entities/API |
-| **Week 4** | Validation & freeze | DOC-14, DOC-15, index/changelog, full pack review | Formal sign-off; all DOC statuses = Done |
-
-### Week 1 — Foundations (Days 1–5)
-
-| Day | Activity | Output |
-|-----|----------|--------|
-| 1 | Kickoff; confirm scope from plan.md; create `docs/` tree | Folder structure; DOC-00 stub |
-| 2 | Draft product overview + glossary | DOC-01, DOC-02 drafts |
-| 3 | Draft system architecture narrative + algorithms outline | DOC-03 draft; DOC-16 draft start |
-| 4 | Draw pipeline & sequence diagrams; complete DSA section | DOC-04 draft; DOC-16 draft |
-| 5 | Peer review; revise; mark Week 1 docs In review → Done | Week 1 exit checklist |
-
-**Week 1 checkpoint:** BA + Architect approve DOC-01–04 and DOC-16.
-
-### Week 2 — Workflows & roles (Days 6–10)
-
-| Day | Activity | Output |
-|-----|----------|--------|
-| 6 | Sector workflow (all sectors, all levels) | DOC-05 draft |
-| 7 | Aggregation workflow (Kebele / Woreda / Zone) | DOC-06 draft |
-| 8 | Comparison table + edge cases | DOC-07 draft |
-| 9 | RBAC matrix by role and level | DOC-08 draft |
-| 10 | Stakeholder walkthrough; revise | Week 2 sign-off notes |
-
-**Week 2 checkpoint:** Stakeholder + BA approve DOC-05–08.
-
-### Week 3 — Data & product specs (Days 11–15)
-
-| Day | Activity | Output |
-|-----|----------|--------|
-| 11 | Entities & relationships | DOC-09 draft |
-| 12 | Status lifecycle & business rules | DOC-10 draft |
-| 13 | UI screen inventory mapped to roles | DOC-11 draft |
-| 14 | API contract outline + NFR | DOC-12, DOC-13 drafts |
-| 15 | Dev lead review; resolve gaps | Week 3 exit checklist |
-
-**Week 3 checkpoint:** Architect + Dev lead approve DOC-09–13.
-
-### Week 4 — Validation & freeze (Days 16–20)
-
-| Day | Activity | Output |
-|-----|----------|--------|
-| 16 | Acceptance criteria from workflows | DOC-14 draft |
-| 17 | E2E scenarios (sector + aggregation) | DOC-15 draft |
-| 18 | Cross-doc consistency pass (glossary, statuses, RBAC) | Updated DOC-00 status board |
-| 19 | Formal review meeting; collect sign-offs | Sign-off record in DOC-00 |
-| 20 | Freeze pack; changelog; handoff note for implementation phase | All docs **Done** |
-
-**Week 4 checkpoint:** PM + BA + Architect + QA sign off; documentation pack frozen.
-
-### Buffer (optional days 21–22)
-
-Use only if Week 2/3 reviews raise material gaps (missing sector rules, partial aggregation policy, Zone visibility). Do not start coding in this buffer.
-
----
-
-## 5. Quality process (every document)
+## 4. Document quality rules (content only — no schedule)
 
 ```text
 Draft → Peer review → Revise → Mark "In review" → Approver sign-off → Mark "Done" in DOC-00
 ```
 
-| Checkpoint | When | Who | Pass rule |
-|------------|------|-----|-----------|
-| Weekly review | End of each week | Owners + peer | All week deliverables In review or Done |
-| Consistency check | Start of Week 4 | BA + Architect | Glossary terms match workflows; RBAC matches lifecycle |
-| Freeze gate | Day 19–20 | PM + BA + Architect + QA | No Critical open issues; DOC-00 shows Done |
-
 **Issue severity for open questions:**
 
-- **Critical** — blocks sign-off (e.g. unclear who approves aggregation)  
+- **Critical** — blocks pack sign-off (e.g. unclear who approves aggregation)  
 - **Major** — must resolve before implementation (e.g. partial sector aggregation)  
 - **Minor** — can defer to implementation backlog  
 
-Freeze allowed only with **zero Critical** issues.
+Freeze is allowed only with **zero Critical** issues. **When** freeze happens is defined only in [plan3.md](plan3.md).
 
 ---
 
-## 6. Requirement → document traceability
+## 5. Requirement → document traceability
 
-Every item from plan.md maps to a document and a week.
+Every item from plan.md maps to a documentation deliverable.  
+**Dates and week assignments are not in this file** — see [plan3.md](plan3.md).
 
-| Req ID | Requirement / workflow step (from plan.md) | Document ID | Week due |
-|--------|--------------------------------------------|-------------|----------|
-| R-01 | Dual pipelines: sector + administrative aggregation | DOC-03, DOC-04 | Week 1 |
-| R-02 | Administrative levels Kebele → Woreda → Zone | DOC-01, DOC-02, DOC-03 | Week 1 |
-| R-03 | Sector list & “same workflow for all sectors” | DOC-02, DOC-05 | Week 1–2 |
-| R-04 | Sector path: Officer → Head Office at each level | DOC-05, DOC-08 | Week 2 |
-| R-05 | Aggregated report definition (multi-sector consolidate) | DOC-06, DOC-07 | Week 2 |
-| R-06 | Kebele aggregation from approved sector reports | DOC-06, DOC-10 | Week 2–3 |
-| R-07 | Submit Kebele aggregate to Woreda Administrator | DOC-06, DOC-08 | Week 2 |
-| R-08 | Woreda aggregation from multiple Kebele reports | DOC-06, DOC-09 | Week 2–3 |
-| R-09 | Forward Woreda aggregate to Zone Administrator | DOC-06 | Week 2 |
-| R-10 | Zone aggregation → Final Zone Report | DOC-06, DOC-11 | Week 2–3 |
-| R-11 | Complete aggregated chain (sectors → Kebele → Woreda → Zone) | DOC-04, DOC-06, DOC-15 | Week 2 / 4 |
-| R-12 | Difference: preparer, path, reviewers, final output | DOC-07 | Week 2 |
-| R-13 | Parallel pipelines at each level (architecture diagram) | DOC-03, DOC-04 | Week 1 |
-| R-14 | Decision-making needs both detail and consolidated views | DOC-01, DOC-14 | Week 1 / 4 |
-| R-15 | Roles & permissions for draft/approve/aggregate/submit | DOC-08 | Week 2 |
-| R-16 | Data entities supporting reports & aggregation | DOC-09 | Week 3 |
-| R-17 | Status lifecycle (draft → … → forwarded) | DOC-10 | Week 3 |
-| R-18 | UI coverage for both pipelines | DOC-11 | Week 3 |
-| R-19 | API outline for reports, approvals, aggregates | DOC-12 | Week 3 |
-| R-20 | Audit, notifications, access control | DOC-13 | Week 3 |
-| R-21 | Acceptance criteria & E2E for both pipelines | DOC-14, DOC-15 | Week 4 |
-| R-22 | DSA/algorithms for sector + aggregation; parallel join rules | DOC-16 | Week 1 |
+| Req ID | Requirement / workflow step (from plan.md) | Document ID |
+|--------|--------------------------------------------|-------------|
+| R-01 | Dual pipelines: sector + administrative aggregation | DOC-03, DOC-04 |
+| R-02 | Administrative levels Kebele → Woreda → Zone | DOC-01, DOC-02, DOC-03 |
+| R-03 | Sector list & “same workflow for all sectors” | DOC-02, DOC-05 |
+| R-04 | Sector path: Officer → Head Office at each level | DOC-05, DOC-08 |
+| R-05 | Aggregated report definition (multi-sector consolidate) | DOC-06, DOC-07 |
+| R-06 | Kebele aggregation from approved sector reports | DOC-06, DOC-10 |
+| R-07 | Submit Kebele aggregate to Woreda Administrator | DOC-06, DOC-08 |
+| R-08 | Woreda aggregation from multiple Kebele reports | DOC-06, DOC-09 |
+| R-09 | Forward Woreda aggregate to Zone Administrator | DOC-06 |
+| R-10 | Zone aggregation → Final Zone Report | DOC-06, DOC-11 |
+| R-11 | Complete aggregated chain (sectors → Kebele → Woreda → Zone) | DOC-04, DOC-06, DOC-15 |
+| R-12 | Difference: preparer, path, reviewers, final output | DOC-07 |
+| R-13 | Parallel pipelines at each level (architecture diagram) | DOC-03, DOC-04 |
+| R-14 | Decision-making needs both detail and consolidated views | DOC-01, DOC-14 |
+| R-15 | Roles & permissions for draft/approve/aggregate/submit | DOC-08 |
+| R-16 | Data entities supporting reports & aggregation | DOC-09 |
+| R-17 | Status lifecycle (draft → … → forwarded) | DOC-10 |
+| R-18 | UI coverage for both pipelines | DOC-11 |
+| R-19 | API outline for reports, approvals, aggregates | DOC-12 |
+| R-20 | Audit, notifications, access control | DOC-13 |
+| R-21 | Acceptance criteria & E2E for both pipelines | DOC-14, DOC-15 |
+| R-22 | DSA/algorithms for sector + aggregation; parallel join rules | DOC-16 |
 
-**Coverage rule:** Before Week 4 freeze, every R-xx row must have its Document ID status = **Done**.
+**Coverage rule:** Every R-xx must be covered by its Document ID(s) before the pack is considered complete.
 
 ---
 
-## 7. Sign-off record (template)
+## 6. Sign-off record (template)
 
-Complete at end of Week 4; store in `docs/README.md`.
+Store completed form in `docs/README.md`. Timing of sign-off is in [plan3.md](plan3.md).
 
 | Role | Name | Date | Signature / OK |
 |------|------|------|----------------|
@@ -538,25 +468,26 @@ Complete at end of Week 4; store in `docs/README.md`.
 | Stakeholder (Admin) | | | |
 | Stakeholder (Sector) | | | |
 
-**Handoff statement:** Documentation pack is frozen and sufficient to start implementation planning. Implementation is **out of scope** for this 3–4 week documentation phase.
+**Handoff statement:** Documentation pack is complete and sufficient to start implementation planning. Implementation is out of scope for the documentation phase.
 
 ---
 
-## 8. Relationship to plan.md
+## 7. File roles (do not mix)
 
-| File | Role |
-|------|------|
-| [plan.md](plan.md) | Source narrative of business workflows and architecture story |
-| **plan2.md** (this file) | Documentation architecture, outlines, timeline, traceability, and sign-off process |
+| File | Contains | Does **not** contain |
+|------|----------|----------------------|
+| [plan.md](plan.md) | Business workflow narrative | Schedule |
+| **plan2.md** (this file) | Documentation architecture, DOC outlines, algorithms, requirements (R-xx → DOC-xx) | Timeline, week plans, working-day calendar |
+| [plan3.md](plan3.md) | Timeline only (3 weeks × 5 days Mon–Fri) | Requirement definitions / doc outlines |
 
-Do not diverge from plan.md business rules without updating both the narrative and the affected DOC-xx files.
+Do not diverge from plan.md business rules without updating the narrative and the affected DOC-xx files.
 
 ---
 
-## 9. Success criteria for this documentation phase
+## 8. Success criteria (documentation & requirements)
 
-1. `docs/` tree exists with all DOC-00–16 files represented.  
-2. Weeks 1–4 exit criteria met (or documented deferrals are Minor only).  
-3. Traceability table R-01–R-22 fully mapped and Done.  
-4. Sign-off record completed.  
-5. No application code required to declare this phase complete.
+1. `docs/` tree and DOC-00–16 catalog are defined.  
+2. Core outlines (§3) cover both pipelines (sector + aggregation).  
+3. Traceability R-01–R-22 maps every requirement to Document ID(s).  
+4. Sign-off template is ready (execution date per plan3.md).  
+5. No application code required for this documentation phase.
